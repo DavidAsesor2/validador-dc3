@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -52,7 +53,6 @@
             <div class="etiqueta">Nombre del Instructor / No. de Registro STPS</div>
             <div class="valor">Ing. José David de la Torre Ruiz <br> <small> TORD770619C71-0005</small></div>
 
-
             <div class="row">
                 <div class="col-6">
                     <div class="etiqueta">Fecha</div>
@@ -67,7 +67,19 @@
             <!-- Caja destacada para la calificación -->
             <div class="calificacion-box">
                 <div class="etiqueta">Calificación Obtenida</div>
-                <p class="calificacion-numero">{{ data.calificacion }}/29</p>
+
+                {% set nota = (data.calificacion or '') | string | trim %}
+                {% set partes = nota.split('/') %}
+
+                <p class="calificacion-numero">
+                    {% if partes | length == 2 and partes[0].strip().isdigit() and partes[1].strip().isdigit() %}
+                        {{ partes[0].strip() }}/{{ partes[1].strip() }}
+                    {% elif nota.isdigit() and data.folio.startswith('DC3-') and data.folio[4:].isdigit() %}
+                        {{ nota }}/29
+                    {% else %}
+                        No disponible
+                    {% endif %}
+                </p>
             </div>
         </div>
 
